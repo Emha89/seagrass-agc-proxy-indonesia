@@ -38,9 +38,11 @@ seagrass-agc-proxy-indonesia/
 │   ├── functions/        helper functions sourced by the workflow scripts
 │   ├── workflow/         01-18  data preparation and models, in run order
 │   ├── validation/       01-03  leak-free validation designs
-│   └── figures_tables/   figures and supplementary tables of the paper
-├── gee/                  01-12  Google Earth Engine scripts, in run order
+│   ├── figures_tables/   figures and supplementary tables of the paper
+│   └── zenodo/           export of the processed data package (Zenodo)
+├── gee/                  01-13  Google Earth Engine scripts, in run order
 ├── seagrass-agc-proxy-indonesia.Rproj
+├── CITATION.cff
 ├── LICENSE
 └── README.md
 ```
@@ -175,6 +177,20 @@ stopped run can be started again. A full run takes several hours per script.
    ```
    python3 R/figures_tables/supplementary_tables.py result result/supplement
    ```
+
+### 6. Processed data package (Zenodo)
+
+1. Run `gee/13_zenodo_maps.js` and copy the `AGC_<region>_2017_2024.tif` files
+   to `result/zenodo_maps/`.
+2. Run `R/zenodo/export_zenodo_data.R`. It writes the package to
+   `result/zenodo_package/`: the AGC samples without coordinates, the test
+   samples and test-to-training distances of every validation design, the
+   validation results, the model settings, the maps, a data dictionary and a
+   README. The script rebuilds the splits with the seeds of the validation
+   scripts and checks the distances against their result files.
+3. Upload the content of `result/zenodo_package/` to Zenodo. The script also
+   writes `result/zenodo_private_key.csv` (sample IDs with `gee_id` and
+   coordinates). Keep that file private.
 
 ## Scripts behind each result of the paper
 

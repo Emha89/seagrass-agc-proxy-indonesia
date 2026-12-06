@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software."
+title: "seagrass-agc-proxy-indonesia: proxy workflow and leak-free validation for seagrass above-ground carbon from satellite embeddings"
+type: software
+license: MIT
+repository-code: "https://github.com/Emha89/seagrass-agc-proxy-indonesia"
+version: "1.0.0"
+authors:
+  - family-names: Hafizt
+    given-names: Muhammad
+    email: m.hafizt@uq.edu.au
+    affiliation: "School of the Environment, The University of Queensland; National Research and Innovation Agency (BRIN)"
+  - family-names: Salsabila
+    given-names: H.N.
+  - family-names: Lyons
+    given-names: M.
+  - family-names: Adi
+    given-names: N.S.
+  - family-names: Wicaksono
+    given-names: P.
+  - family-names: Hernawan
+    given-names: U.E.
+  - family-names: Phinn
+    given-names: S.
+  - family-names: McMahon
+    given-names: K.
+  - family-names: Roelfsema
+    given-names: C.
+keywords:
+  - seagrass
+  - blue carbon
+  - above-ground carbon
+  - satellite embeddings
+  - AlphaEarth Foundations
+  - random forest
+  - spatial validation
+  - Indonesia
