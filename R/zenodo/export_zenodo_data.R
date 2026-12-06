@@ -110,8 +110,10 @@ agc_proxy <- map_dfr(agc_years, function(y) {
     select(any_of(c("gee_id", gse_vars, proxy_cols))) %>%
     mutate(gee_id = as.character(gee_id),
            across(-gee_id, ~ suppressWarnings(as.numeric(.x))))
-  miss <- setdiff(c(gse_vars, proxy_cols), names(d))
-  if (length(miss) > 0) stop(sprintf("dataAGC_%d.csv lacks: %s", y, paste(miss, collapse = ", ")))
+  if (!all(gse_vars %in% names(d))) return(NULL)
+  # Some years lack proxy columns. As in the setup script, their rows are not
+  # among the AGC samples, so the columns are filled with NA here.
+  for (cc in proxy_cols) if (!cc %in% names(d)) d[[cc]] <- NA_real_
   d$pix <- make_pix(d)
   c_tab <- read_csv(ci, show_col_types = FALSE, guess_max = 100000) %>%
     transmute(gee_id = as.character(gee_id),
@@ -126,7 +128,7 @@ agc_proxy <- map_dfr(agc_years, function(y) {
 agc_df <- agc_df %>% left_join(agc_proxy, by = c("gee_id", "pix"))
 if (nrow(agc_df) != n_rows_setup) stop("Row count changed after the joins. Check duplicate gee_id.")
 n_na_proxy <- sum(!complete.cases(agc_df[, c(proxy_cols, "carbon_index")]))
-if (n_na_proxy > 0) warning(sprintf("%d samples have a missing proxy value", n_na_proxy))
+if (n_na_proxy > 0) stop(sprintf("%d AGC samples have a missing proxy value. Check the dataAGC and predicted_indexC files.", n_na_proxy))
 
 
 # -----------------------------------------------------------------------------
