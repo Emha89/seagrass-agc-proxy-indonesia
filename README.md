@@ -8,7 +8,8 @@ above-ground carbon from satellite embeddings: accuracy declines with distance
 from field data.** (Citation details will be added after publication.)
 
 The repository holds code only. No field data, model outputs or GEE assets are
-included (see [Data availability](#data-availability)).
+included. The processed data of the paper are openly available on Zenodo:
+https://doi.org/10.5281/zenodo.24889005 (see [Data availability](#data-availability)).
 
 ## Overview
 
@@ -224,6 +225,14 @@ Tables S1 to S10 and S12 are written as CSV files by
 without the code in this repository.
 
 ## Data availability
+
+The processed data of the paper are openly available on Zenodo under a CC BY
+4.0 license: https://doi.org/10.5281/zenodo.24889005. They include the AGC
+samples with their GSE and proxy values, the test sets and test-to-training
+distances of every validation design, the validation results and the annual
+AGC maps with distance classes. Sample coordinates and raw field data are not
+included. Section 6 of [How to run](#how-to-run) shows how this package is
+made.
 
 The field data used in the paper are owned by several Indonesian government
 institutions and were collected under national survey programmes. Their data
