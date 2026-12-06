@@ -9,23 +9,31 @@ authors:
   - family-names: Hafizt
     given-names: Muhammad
     email: m.hafizt@uq.edu.au
-    affiliation: "School of the Environment, The University of Queensland; National Research and Innovation Agency (BRIN)"
+    affiliation: "The University of Queensland; National Research and Innovation Agency (BRIN)"
   - family-names: Salsabila
-    given-names: H.N.
+    given-names: Huwaida Nur
+    affiliation: "Universitas Negeri Makassar"
   - family-names: Lyons
-    given-names: M.
+    given-names: Mitchell
+    affiliation: "The University of New South Wales"
   - family-names: Adi
-    given-names: N.S.
+    given-names: Novi Susetyo
+    affiliation: "Ministry of Marine Affairs and Fisheries of the Republic of Indonesia"
   - family-names: Wicaksono
-    given-names: P.
+    given-names: Pramaditya
+    affiliation: "Universitas Gadjah Mada"
   - family-names: Hernawan
-    given-names: U.E.
+    given-names: Udhi Eko
+    affiliation: "National Research and Innovation Agency (BRIN)"
   - family-names: Phinn
-    given-names: S.
+    given-names: Stuart
+    affiliation: "The University of Queensland"
   - family-names: McMahon
-    given-names: K.
+    given-names: Kathryn
+    affiliation: "Edith Cowan University"
   - family-names: Roelfsema
-    given-names: C.
+    given-names: Chris
+    affiliation: "The University of Queensland"
 keywords:
   - seagrass
   - blue carbon
