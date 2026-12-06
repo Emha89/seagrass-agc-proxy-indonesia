@@ -18,7 +18,7 @@ Code: https://github.com/Emha89/seagrass-agc-proxy-indonesia
 | `data_dictionary.csv` | Description and unit of every column of the two files above |
 | Validation results (see the next table) | Accuracy of every split and iteration, and the summary tables of the paper |
 | `grid_rf_best_*.csv` | Random Forest settings of each model (Table S3 of the paper) |
-| `AGC_<region>_2017_2024.tif` | Annual AGC maps (2017 to 2024) and distance classes, one GeoTIFF per region |
+| `AGC_<region>_2017_2024*.tif` | Annual AGC maps (2017 to 2024) and distance classes for the six regions. Google Earth Engine splits large regions into tiles (`AGC_<region>_2017_2024-<row>-<column>.tif`). The tiles of one region share one grid and can be merged |
 
 The column names follow the code, so the files can be read by the scripts in
 the code repository.
@@ -72,8 +72,8 @@ In the pixel and block designs, it is measured within the same region.
 
 ## Maps
 
-Each `AGC_<region>_2017_2024.tif` file has nine bands at 10 m (UTM, no data =
--9999):
+Each map file or tile has nine bands at 10 m (UTM zone of the region, no data
+= -9999):
 
 - `AGC_2017` to `AGC_2024`: AGC (gC m-2) predicted by the proxy workflow, refitted
   in Google Earth Engine with the settings of the paper
